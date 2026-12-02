@@ -2,7 +2,7 @@
 
 PRapply Tracker is a personal dashboard for every opportunity worth applying to: mobilities, scholarships, hackathons, internships, courses and events.
 Each opportunity has a deadline, key dates, links, a task checklist and a relevance score from 0 to 100.
-The score mixes urgency (computed live from the days left), the value of the opportunity and how well it fits the profile in `profile.md`.
+The score mixes urgency (computed live from the days left), the value of the opportunity and how well it fits a private interest profile kept out of the repo.
 The hero counts down to the next deadline and lists the next three, over an animated pixel field whose squares spring away from the cursor.
 Below it, a timeline draws a line from today to each deadline, so the busy weeks are visible at a glance.
 Every opportunity also gets a card you can sort by relevance or deadline and filter by category, and a card opens a detail panel with the full summary, dates, links and tasks.
