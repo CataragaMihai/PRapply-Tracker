@@ -214,5 +214,28 @@
         "url": "https://scholarshipscorner.website/yale-world-fellows-program-usa/"
       }
     ]
+  },
+  {
+    "id": "coe-congress-youth-delegate-2027",
+    "name": "Youth Delegate to the Council of Europe Congress 2027",
+    "short": "CoE Youth Delegate",
+    "category": "Program",
+    "org": "Council of Europe (Congress of Local and Regional Authorities)",
+    "location": "Strasbourg + local project",
+    "deadline": "2026-11-30",
+    "summary": "Politics needs your voice. Are you 18-30? Become a Youth Delegate to the Council of Europe Congress in 2027. Join debates on democracy and human rights, connect with young leaders from across Europe, take part in Congress sessions in Strasbourg, and turn your ideas into action through a local project.",
+    "tasks": [
+      {
+        "text": "Check if late applications are accepted or watch for the 2028 call",
+        "done": false
+      }
+    ],
+    "value": 80,
+    "fit": 95,
+    "why": "Politics and leadership at the core, sessions in Strasbourg with the Council of Europe; funding isn't stated in the post. The deadline has already passed.",
+    "extra": {
+      "Age": "18-30",
+      "Source": "Instagram @councilofeurope (posted 13 Nov)"
+    }
   }
 ]
