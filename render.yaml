@@ -1,0 +1,7 @@
+services:
+  - type: web
+    runtime: static
+    name: prapply-tracker # sets the URL: prapply-tracker.onrender.com
+    # No build step; the data check blocks a deploy with broken data.
+    buildCommand: node tools/check.mjs
+    staticPublishPath: .
