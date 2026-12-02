@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRapply · directions, round 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: oklch(13% 0.012 290); --s1: oklch(17% 0.016 290); --s2: oklch(21% 0.02 290);
+    --line: oklch(28% 0.022 290); --txt: oklch(97% 0.005 290); --dim: oklch(72% 0.02 290);
+    --vio: oklch(62% 0.21 285); --lav: oklch(80% 0.1 290); --mag: oklch(66% 0.24 340);
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: oklch(9% 0.008 290); color: var(--txt); font-family: Geist, system-ui; }
+  .meta { padding: 40px 64px 20px; display: flex; gap: 48px; align-items: baseline; }
+  .meta h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+  .meta .name { font-size: 26px; font-weight: 600; }
+  .meta p { color: var(--dim); max-width: 70ch; }
+  .stage { width: 1440px; max-width: 100%; height: 900px; margin: 0 auto 80px; position: relative; overflow: hidden; background: var(--bg); border-radius: 6px; }
+  .dots { position: absolute !important; inset: 0; pointer-events: none; }
+  .D .dots { -webkit-mask-image: linear-gradient(100deg, transparent 30%, black 62%); mask-image: linear-gradient(100deg, transparent 30%, black 62%); }
+  .E .dots { -webkit-mask-image: radial-gradient(80% 70% at 30% 60%, black, transparent); mask-image: radial-gradient(80% 70% at 30% 60%, black, transparent); }
+  .pixel-blast-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .z { position: relative; z-index: 1; }
+  .pill { display: inline-flex; gap: 10px; align-items: center; border: 1px solid var(--line); background: var(--s1); border-radius: 10px; padding: 6px 12px 6px 6px; font-size: 15px; }
+  .pill b { background: var(--s2); border-radius: 6px; padding: 2px 8px; font-weight: 500; font-size: 13px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 30px; border-radius: 14px; font: 500 18px Geist; border: 1px solid var(--line); color: var(--txt); background: transparent; }
+  .btn.pri { background: var(--txt); color: var(--bg); border-color: var(--txt); box-shadow: 0 0 0 4px oklch(62% 0.21 285 / .25); }
+  .acc { background: linear-gradient(90deg, #5b3bff 0%, #8f78ff 55%, #c2b6ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .04em; }
+  .cat { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+
+  /* timeline (shared) */
+  .tl { position: relative; }
+  .tl .axis { display: grid; grid-template-columns: repeat(4,1fr); color: var(--dim); font-size: 13px; margin-left: 200px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .tl .lane { display: grid; grid-template-columns: 200px 1fr; align-items: center; height: 58px; border-bottom: 1px solid oklch(22% 0.016 290); }
+  .tl .lane span { font-weight: 500; font-size: 15px; }
+  .tl .lane span small { display: block; color: var(--dim); font-weight: 400; font-size: 13px; }
+  .tl .track { position: relative; height: 100%; }
+  .tl .bar { position: absolute; top: 50%; height: 10px; margin-top: -5px; left: 0; border-radius: 5px; transform-origin: left; animation: draw 1.4s var(--ease) both; }
+  .tl .mk { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--bg); border: 3px solid currentColor; animation: pop .5s var(--ease) both; animation-delay: 1.1s; }
+  .tl .mk.end { width: 20px; height: 20px; margin: -10px 0 0 -10px; background: currentColor; box-shadow: 0 0 18px currentColor; }
+  .tl .today { position: absolute; top: 40px; bottom: 0; left: calc(200px + var(--pl)); width: 2px; background: var(--txt); box-shadow: 0 0 14px var(--lav), 0 0 40px var(--vio); }
+  .tl .today::before { content: "Today"; position: absolute; top: -26px; left: -18px; font-size: 12px; font-weight: 600; color: var(--txt); }
+  .tl .today::after { content: ""; position: absolute; top: -6px; left: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--txt); animation: pulse 2s ease-out infinite; }
+  .hot .bar { background: linear-gradient(90deg, oklch(62% 0.21 285 / .15), var(--mag)); box-shadow: 0 0 24px oklch(66% 0.24 340 / .5); }
+  .hot .mk { color: var(--mag); }
+  .warm .bar { background: linear-gradient(90deg, oklch(62% 0.21 285 / .12), var(--vio)); }
+  .warm .mk { color: var(--lav); }
+  .cool .bar { background: linear-gradient(90deg, oklch(62% 0.21 285 / .08), oklch(50% 0.12 285)); }
+  .cool .mk { color: oklch(70% 0.09 285); }
+  @keyframes draw { from { transform: scaleX(0); } }
+  @keyframes pop { from { transform: scale(0); } }
+  @keyframes pulse { from { box-shadow: 0 0 0 0 oklch(80% 0.1 290 / .7); } to { box-shadow: 0 0 0 18px oklch(80% 0.1 290 / 0); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+  .rise { animation: rise .9s var(--ease) both; }
+
+  /* window frame */
+  .win { border: 1px solid var(--line); background: oklch(15% 0.014 290 / .9); border-radius: 22px; overflow: hidden; box-shadow: 0 40px 120px -40px oklch(62% 0.21 285 / .45); }
+  .win .bar3 { height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 18px; border-bottom: 1px solid var(--line); }
+  .win .bar3 i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
+  .win .bar3 em { margin: 0 auto; font-style: normal; font-size: 13px; color: var(--dim); border: 1px solid var(--line); border-radius: 999px; padding: 3px 14px; }
+
+  /* ---------- D · Statement ---------- */
+  .D { padding: 96px 120px 0; }
+  .D h1 { font-size: 132px; font-weight: 600; letter-spacing: -.055em; line-height: .95; margin: 28px 0 24px; }
+  .D .sub { font-size: 24px; color: var(--dim); max-width: 34ch; line-height: 1.45; }
+  .D .row { display: flex; gap: 16px; align-items: center; margin: 36px 0 64px; }
+  .D .row .note { color: var(--dim); font-size: 17px; margin-left: 12px; }
+  .D .win { padding-bottom: 20px; }
+  .D .tl { --pl: 32px; padding: 40px 32px 0; }
+
+  /* ---------- E · Timeline stage ---------- */
+  .E { padding: 28px 56px; display: grid; grid-template-rows: auto auto 1fr; gap: 28px; }
+  .E nav { display: flex; align-items: center; gap: 36px; font-size: 16px; color: var(--dim); border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+  .E nav .logo { color: var(--txt); font-weight: 700; font-size: 20px; letter-spacing: -.02em; display: flex; gap: 8px; align-items: center; }
+  .E nav .logo i { width: 12px; height: 12px; border-radius: 50%; background: var(--lav); box-shadow: 0 0 12px var(--vio); }
+  .E nav .r { margin-left: auto; }
+  .E .head { display: flex; justify-content: space-between; align-items: end; }
+  .E h1 { font-size: 72px; font-weight: 600; letter-spacing: -.05em; line-height: 1; }
+  .E .head p { color: var(--dim); font-size: 18px; margin-top: 12px; }
+  .E .main { display: grid; grid-template-columns: 1fr 360px; gap: 24px; min-height: 0; }
+  .E .win .tl { --pl: 28px; padding: 40px 28px 0; }
+  .E .side { display: grid; gap: 16px; align-content: start; }
+  .E .card { border: 1px solid var(--line); background: var(--s1); border-radius: 20px; padding: 22px; }
+  .E .card.big { background: radial-gradient(120% 90% at 100% 0%, oklch(40% 0.18 340 / .55), transparent 60%), var(--s1); border-color: oklch(45% 0.15 340 / .6); }
+  .E .card .n { font-size: 96px; font-weight: 600; letter-spacing: -.05em; line-height: .9; margin: 14px 0 8px; }
+  .E .card .n small { font-size: 28px; letter-spacing: -.02em; color: var(--dim); margin-left: 6px; }
+  .E .card h3 { font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+  .E .card .muted { color: var(--dim); font-size: 14px; margin-top: 4px; }
+  .E .mini { display: grid; grid-template-columns: 54px 1fr; gap: 14px; align-items: center; }
+  .ring { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 17px;
+          background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--line) 0); position: relative; }
+  .ring::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--s1); }
+  .ring span { position: relative; }
+  .moment { padding: 0 64px 20px; color: var(--dim); max-width: 960px; line-height: 1.6; }
+  .moment b { color: var(--lav); }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="meta"><div><h2>Direction D</h2><div class="name">Statement</div></div>
+<p>Like React Bits: the next deadline is written as a sentence in huge type, halftone dots glow behind it and follow your cursor, the timeline sits in a framed window below. Scroll down for cards.</p></div>
+<div class="stage D" data-dots="D">
+  <div class="dots"></div>
+  <div class="z">
+    <span class="pill rise"><b>4 open</b> 1 closes this month →</span>
+    <h1 class="rise" style="animation-delay:.08s">13 days to<br><span class="acc">Erasmus+</span>.</h1>
+    <p class="sub rise" style="animation-delay:.16s">Spring exchange application. 3 of 5 tasks done: motivation letter and transcript still open.</p>
+    <div class="row rise" style="animation-delay:.24s"><a class="btn pri">Open Erasmus+</a><a class="btn">All opportunities →</a><span class="note">Relevance 87 · Mobility</span></div>
+    <div class="win rise" style="animation-delay:.32s">
+      <div class="bar3"><i></i><i></i><i></i><em>next 90 days</em></div>
+      <div class="tl">
+        <div class="axis"><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span></div>
+        <div class="today"></div>
+        <div class="lane hot"><span>Erasmus+ exchange<small>Mobility</small></span><div class="track"><i class="bar" style="width:14%"></i><i class="mk end" style="left:14%"></i></div></div>
+        <div class="lane warm"><span>Security hackathon<small>Hackathon</small></span><div class="track"><i class="bar" style="width:46%"></i><i class="mk" style="left:38%"></i><i class="mk end" style="left:46%"></i></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="moment"><b>Moments:</b> countdown sentence (the giant headline changes to whatever is next; the number ticks down on load) · halftone dot field that swells toward the cursor and glows magenta near urgent items · living timeline in the window, today beam pulsing, bars drawing in.</p>
+
+<div class="meta"><div><h2>Direction E</h2><div class="name">Timeline Stage</div></div>
+<p>An app first: the timeline is the hero, a big framed panel with dots glowing around the "today" beam; the countdown is a card beside it; cards with relevance rings below.</p></div>
+<div class="stage E" data-dots="E">
+  <div class="dots"></div>
+  <nav class="z"><span class="logo"><i></i>PRapply</span><span style="color:var(--txt)">Timeline</span><span>All</span><span>Archive</span><span class="r pill"><b>13d</b> Erasmus+</span></nav>
+  <div class="head z rise"><div><h1>Next <span class="acc">90 days</span>.</h1><p>4 open opportunities · 9 tasks left</p></div><a class="btn">Sort: relevance ↓</a></div>
+  <div class="main z">
+    <div class="win rise" style="animation-delay:.1s">
+      <div class="bar3"><i></i><i></i><i></i><em>Dec — Mar</em></div>
+      <div class="tl">
+        <div class="axis"><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span></div>
+        <div class="today"></div>
+        <div class="lane hot"><span>Erasmus+ exchange<small>Mobility</small></span><div class="track"><i class="bar" style="width:14%"></i><i class="mk end" style="left:14%"></i></div></div>
+        <div class="lane warm"><span>Security hackathon<small>Hackathon</small></span><div class="track"><i class="bar" style="width:46%"></i><i class="mk" style="left:38%"></i><i class="mk end" style="left:46%"></i></div></div>
+        <div class="lane warm"><span>AI summer school<small>Course</small></span><div class="track"><i class="bar" style="width:66%"></i><i class="mk end" style="left:66%"></i><i class="mk" style="left:92%"></i></div></div>
+        <div class="lane cool"><span>Policy fellowship<small>Scholarship</small></span><div class="track"><i class="bar" style="width:88%"></i><i class="mk end" style="left:88%"></i></div></div>
+        <div class="lane cool"><span>Startup weekend<small>Event</small></span><div class="track"><i class="bar" style="width:30%"></i><i class="mk end" style="left:30%"></i></div></div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="card big rise" style="animation-delay:.2s"><span class="cat" style="color:var(--mag)">Next deadline</span><div class="n">13<small>days</small></div><h3>Erasmus+ spring exchange</h3><div class="muted">Dec 14 · 3 of 5 tasks</div></div>
+      <div class="card mini rise" style="animation-delay:.28s"><div class="ring" style="--p:72;--c:var(--vio)"><span>72</span></div><div><h3>Security hackathon</h3><div class="muted">Hackathon · Jan 20</div></div></div>
+      <div class="card mini rise" style="animation-delay:.36s"><div class="ring" style="--p:58;--c:oklch(55% 0.12 285)"><span>58</span></div><div><h3>AI summer school</h3><div class="muted">Course · Feb 28</div></div></div>
+    </div>
+  </div>
+</div>
+<p class="moment"><b>Moments:</b> living timeline as the stage (hover a lane: it brightens, its card lifts) · countdown card glowing magenta as the deadline nears · halftone dots behind the panel, densest around today, rippling from the cursor.</p>
+
+<script type="module">
+import { pixelBlast } from '../js/pixelblast.js';
+// Props exactly as Mihai's React Bits example.
+document.querySelectorAll('.stage .dots').forEach(el => pixelBlast(el, {
+  variant: 'square', pixelSize: 3, color: '#B497CF', patternScale: 2, patternDensity: 1,
+  softness: 0.6, glow: 0.4, twinkle: 0.25, drift: 0.2, hoverEffect: 'reveal', enableRipples: true, edgeFade: 0.25
+}));
+</script>
+</body>
+</html>

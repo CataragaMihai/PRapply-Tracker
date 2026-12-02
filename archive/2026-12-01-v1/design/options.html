@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRapply · directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Hanken+Grotesk:wght@400;500;700&family=Big+Shoulders+Display:wght@500;800;900&family=Atkinson+Hyperlegible:wght@400;700&family=Gloock&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: oklch(12% 0.01 320); color: oklch(96% 0.01 320); font: 16px/1.5 system-ui; }
+  .meta { padding: 40px 64px 24px; display: grid; grid-template-columns: 1fr 1.4fr 1.6fr; gap: 40px; align-items: start; }
+  .meta h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; margin-bottom: 6px; }
+  .meta .name { font-size: 28px; font-weight: 700; }
+  .meta .words { opacity: .8; }
+  .meta .src { font-size: 13px; opacity: .6; margin-top: 8px; }
+  .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sw { width: 96px; font-size: 11px; line-height: 1.3; }
+  .sw i { display: block; height: 48px; border-radius: 6px; margin-bottom: 4px; outline: 1px solid oklch(100% 0 0 / .1); }
+  .types { display: grid; gap: 4px; }
+  .stage { width: 1440px; max-width: 100%; margin: 0 auto 96px; height: 760px; position: relative; overflow: hidden; border-radius: 4px; }
+  .moment { padding: 0 64px 24px; max-width: 900px; opacity: .85; }
+  .moment b { color: oklch(85% 0.12 340); }
+  hr { border: 0; height: 1px; background: oklch(30% 0.02 320); margin: 0 64px 24px; }
+
+  /* ---------- A · Wrapped Poster ---------- */
+  .A { --ink: oklch(17% 0.05 305); --vio: oklch(34% 0.17 300); --mag: oklch(60% 0.25 350); --lil: oklch(84% 0.09 315); --paper: oklch(97% 0.012 330);
+       background: var(--ink); color: var(--paper); font-family: "Hanken Grotesk"; display: grid; grid-template-columns: 1.15fr 1fr; }
+  .A .poster { background: var(--mag); padding: 56px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+  .A .poster small { font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+  .A .big { font-family: Anybody; font-weight: 900; font-stretch: 140%; font-size: 300px; line-height: .8; letter-spacing: -.04em; color: var(--ink); }
+  .A .big span { display: block; font-size: 86px; font-stretch: 60%; letter-spacing: 0; margin-top: 18px; }
+  .A .poster h3 { font-family: Anybody; font-stretch: 75%; font-weight: 800; font-size: 44px; line-height: 1; color: var(--paper); max-width: 12ch; }
+  .A .right { padding: 56px 48px; display: flex; flex-direction: column; gap: 22px; }
+  .A .right h4 { font-family: Anybody; font-stretch: 110%; font-weight: 800; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--lil); }
+  .A .bar { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 16px; font-weight: 500; }
+  .A .bar i { height: 34px; border-radius: 999px; background: var(--vio); position: relative; }
+  .A .bar i::after { content: ""; position: absolute; right: 6px; top: 6px; width: 22px; height: 22px; border-radius: 50%; background: var(--paper); }
+  .A .bar.hot i { background: var(--mag); }
+  .A .card { background: var(--vio); border-radius: 28px; padding: 22px 24px; display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: center; }
+  .A .card .score { font-family: Anybody; font-weight: 900; font-stretch: 130%; font-size: 56px; line-height: 1; color: var(--lil); grid-row: span 2; }
+  .A .card b { font-size: 20px; }
+  .A .card span { color: var(--lil); }
+
+  /* ---------- B · Departure Board ---------- */
+  .B { --bg: oklch(16% 0.045 285); --row: oklch(21% 0.05 290); --line: oklch(32% 0.06 295); --pink: oklch(72% 0.2 350); --vio: oklch(70% 0.15 300); --txt: oklch(95% 0.015 300); --dim: oklch(76% 0.04 300);
+       background: var(--bg); color: var(--txt); font-family: "Atkinson Hyperlegible"; padding: 48px 56px; }
+  .B header { display: flex; justify-content: space-between; align-items: end; border-bottom: 2px solid var(--line); padding-bottom: 16px; }
+  .B header h3 { font-family: "Big Shoulders Display"; font-weight: 900; font-size: 120px; line-height: .8; text-transform: uppercase; letter-spacing: .01em; }
+  .B header .clock { font-family: "Big Shoulders Display"; font-weight: 800; font-size: 56px; color: var(--pink); text-align: right; line-height: .9; }
+  .B header .clock small { display: block; font-size: 16px; color: var(--dim); letter-spacing: .14em; font-family: "Atkinson Hyperlegible"; }
+  .B .lines { margin: 28px 0 22px; position: relative; display: grid; gap: 18px; }
+  .B .ln { display: grid; grid-template-columns: 220px 1fr; align-items: center; gap: 14px; font-size: 15px; color: var(--dim); }
+  .B .track { height: 6px; background: var(--line); border-radius: 3px; position: relative; }
+  .B .track b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--vio); }
+  .B .track u { position: absolute; top: -7px; width: 20px; height: 20px; border-radius: 50%; background: var(--bg); border: 4px solid var(--vio); }
+  .B .hot .track b { background: var(--pink); } .B .hot .track u { border-color: var(--pink); }
+  .B table { width: 100%; border-collapse: collapse; font-size: 17px; }
+  .B th { text-align: left; font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); padding: 8px 12px; }
+  .B td { padding: 14px 12px; border-top: 1px solid var(--line); }
+  .B td.n { font-family: "Big Shoulders Display"; font-weight: 800; font-size: 30px; }
+  .B .tag { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 4px; background: var(--row); color: var(--vio); letter-spacing: .08em; text-transform: uppercase; }
+  .B .hot td.n { color: var(--pink); }
+
+  /* ---------- C · Night Edition ---------- */
+  .C { --bg: oklch(14% 0.035 330); --plum: oklch(24% 0.07 325); --rose: oklch(70% 0.19 355); --lil: oklch(80% 0.1 305); --txt: oklch(95% 0.012 330); --dim: oklch(77% 0.03 330);
+       background: var(--bg); color: var(--txt); font-family: Onest; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; padding: 64px; }
+  .C::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(oklch(60% 0.12 330 / .35) 1.2px, transparent 1.4px); background-size: 22px 22px; mask: radial-gradient(60% 70% at 25% 45%, black, transparent); }
+  .C::after { content: ""; position: absolute; width: 720px; height: 720px; left: -160px; top: -120px; background: radial-gradient(closest-side, oklch(45% 0.2 340 / .55), transparent); filter: blur(20px); }
+  .C > * { position: relative; z-index: 1; }
+  .C .eyebrow { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--lil); }
+  .C .num { font-family: Gloock; font-size: 340px; line-height: .85; letter-spacing: -.03em; margin: 20px 0 8px; }
+  .C .num em { font-style: normal; font-size: 64px; letter-spacing: 0; color: var(--rose); vertical-align: top; margin-left: 12px; }
+  .C h3 { font-family: Gloock; font-weight: 400; font-size: 46px; line-height: 1.05; max-width: 13ch; }
+  .C .stack { display: grid; gap: 18px; align-content: center; }
+  .C .card { background: var(--plum); border-radius: 22px; padding: 22px 26px; outline: 1px solid oklch(100% 0 0 / .08); display: grid; gap: 10px; }
+  .C .card:nth-child(2) { margin-left: 48px; } .C .card:nth-child(3) { margin-left: 96px; }
+  .C .card header { display: flex; justify-content: space-between; align-items: baseline; }
+  .C .card b { font-family: Gloock; font-weight: 400; font-size: 26px; }
+  .C .card .s { font-size: 14px; color: var(--dim); }
+  .C .prog { height: 4px; border-radius: 2px; background: oklch(34% 0.06 325); position: relative; }
+  .C .prog i { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: var(--rose); }
+  .C .prog i::after { content: ""; position: absolute; right: -6px; top: -4px; width: 12px; height: 12px; border-radius: 50%; background: var(--txt); box-shadow: 0 0 14px var(--rose); }
+</style>
+</head>
+<body>
+
+<!-- A -->
+<div class="meta">
+  <div><h2>Direction A</h2><div class="name">Wrapped Poster</div><div class="words">loud · personal · countdown-driven</div><div class="src">Source: Impeccable direction (maximalist poster). Solid colour fields, no glass.</div></div>
+  <div class="types">
+    <div style="font-family:Anybody;font-weight:900;font-stretch:140%;font-size:40px;line-height:1">Anybody 900 wide</div>
+    <div style="font-family:Anybody;font-weight:800;font-stretch:60%;font-size:28px">Anybody condensed: same family, width axis 50–150</div>
+    <div style="font-family:'Hanken Grotesk';font-size:16px">Hanken Grotesk body 16/1.6: deadline, requirements and notes read here.</div>
+  </div>
+  <div class="swatches" data-on="oklch(97% 0.012 330)">
+    <div class="sw"><i style="background:oklch(17% 0.05 305)"></i>ink 17/.05/305</div>
+    <div class="sw"><i style="background:oklch(34% 0.17 300)"></i>violet 34/.17/300</div>
+    <div class="sw"><i style="background:oklch(60% 0.25 350)"></i>magenta 60/.25/350</div>
+    <div class="sw"><i style="background:oklch(84% 0.09 315)"></i>lilac 84/.09/315</div>
+    <div class="sw"><i style="background:oklch(97% 0.012 330)"></i>paper 97/.012/330</div>
+  </div>
+</div>
+<div class="stage A">
+  <div class="poster">
+    <small>Next deadline</small>
+    <div class="big">13<span>DAYS LEFT</span></div>
+    <h3>Erasmus+ spring exchange</h3>
+  </div>
+  <div class="right">
+    <h4>Your next 90 days</h4>
+    <div class="bar hot"><span>Erasmus+ exchange</span><i style="width:22%"></i></div>
+    <div class="bar"><span>Security hackathon</span><i style="width:48%"></i></div>
+    <div class="bar"><span>AI summer school</span><i style="width:71%"></i></div>
+    <div class="bar"><span>Policy fellowship</span><i style="width:94%"></i></div>
+    <div class="card"><div class="score">87</div><b>Erasmus+ exchange</b><span>Mobility · Dec 14</span></div>
+    <div class="card"><div class="score">72</div><b>Security hackathon</b><span>Hackathon · Jan 20</span></div>
+  </div>
+</div>
+<p class="moment"><b>Moment:</b> the countdown wall IS the poster. The number gets wider (width axis) and the field hotter as the deadline nears; flipping to the next deadline is a full-colour wipe like a Wrapped story.</p>
+<hr>
+
+<!-- B -->
+<div class="meta">
+  <div><h2>Direction B</h2><div class="name">Departure Board</div><div class="words">urgent · dense · on-time</div><div class="src">Source: ui-ux-pro-max data ("deadline urgency", poster/signage) applied as transit signage.</div></div>
+  <div class="types">
+    <div style="font-family:'Big Shoulders Display';font-weight:900;font-size:44px;line-height:1;text-transform:uppercase">Big Shoulders Display</div>
+    <div style="font-family:'Atkinson Hyperlegible';font-size:16px">Atkinson Hyperlegible body 16: built for legibility at small sizes, good for dense rows.</div>
+  </div>
+  <div class="swatches">
+    <div class="sw"><i style="background:oklch(16% 0.045 285)"></i>night 16/.045/285</div>
+    <div class="sw"><i style="background:oklch(32% 0.06 295)"></i>rail 32/.06/295</div>
+    <div class="sw"><i style="background:oklch(70% 0.15 300)"></i>violet 70/.15/300</div>
+    <div class="sw"><i style="background:oklch(72% 0.2 350)"></i>signal 72/.2/350</div>
+    <div class="sw"><i style="background:oklch(95% 0.015 300)"></i>text 95/.015/300</div>
+  </div>
+</div>
+<div class="stage B">
+  <header><h3>Departures</h3><div class="clock"><small>NEXT · ERASMUS+</small>13d 04h</div></header>
+  <div class="lines">
+    <div class="ln hot"><span>Erasmus+ exchange</span><div class="track"><b style="width:22%"></b><u style="left:22%"></u></div></div>
+    <div class="ln"><span>Security hackathon</span><div class="track"><b style="width:48%"></b><u style="left:40%"></u><u style="left:48%"></u></div></div>
+    <div class="ln"><span>AI summer school</span><div class="track"><b style="width:71%"></b><u style="left:71%"></u></div></div>
+  </div>
+  <table>
+    <tr><th>Rel.</th><th>Opportunity</th><th>Type</th><th>Deadline</th><th>Left</th></tr>
+    <tr class="hot"><td class="n">87</td><td>Erasmus+ spring exchange</td><td><span class="tag">Mobility</span></td><td>Dec 14</td><td class="n">13d</td></tr>
+    <tr><td class="n">72</td><td>Security hackathon</td><td><span class="tag">Hackathon</span></td><td>Jan 20</td><td class="n">50d</td></tr>
+    <tr><td class="n">58</td><td>AI summer school</td><td><span class="tag">Course</span></td><td>Feb 28</td><td class="n">89d</td></tr>
+  </table>
+</div>
+<p class="moment"><b>Moment:</b> timeline drawn as metro lines with stations for each date; the clock flips like a split-flap board every minute and a train dot travels each line toward its deadline.</p>
+<hr>
+
+<!-- C -->
+<div class="meta">
+  <div><h2>Direction C</h2><div class="name">Night Edition</div><div class="words">ambitious · nocturnal · editorial</div><div class="src">Source: high-end-visual-design (glowing orb vibe + editorial split), toned to plum.</div></div>
+  <div class="types">
+    <div style="font-family:Gloock;font-size:44px;line-height:1">Gloock display serif</div>
+    <div style="font-family:Onest;font-size:16px">Onest body 16/1.6: a clean, slightly warm sans for details and notes.</div>
+  </div>
+  <div class="swatches">
+    <div class="sw"><i style="background:oklch(14% 0.035 330)"></i>night 14/.035/330</div>
+    <div class="sw"><i style="background:oklch(24% 0.07 325)"></i>plum 24/.07/325</div>
+    <div class="sw"><i style="background:oklch(70% 0.19 355)"></i>rose 70/.19/355</div>
+    <div class="sw"><i style="background:oklch(80% 0.1 305)"></i>lilac 80/.1/305</div>
+    <div class="sw"><i style="background:oklch(95% 0.012 330)"></i>text 95/.012/330</div>
+  </div>
+</div>
+<div class="stage C">
+  <div>
+    <div class="eyebrow">Next deadline · Mobility</div>
+    <div class="num">13<em>days</em></div>
+    <h3>Erasmus+ spring exchange</h3>
+  </div>
+  <div class="stack">
+    <div class="card"><header><b>Erasmus+ exchange</b><span class="s">87 · Dec 14</span></header><div class="prog"><i style="width:78%"></i></div></div>
+    <div class="card"><header><b>Security hackathon</b><span class="s">72 · Jan 20</span></header><div class="prog"><i style="width:44%"></i></div></div>
+    <div class="card"><header><b>AI summer school</b><span class="s">58 · Feb 28</span></header><div class="prog"><i style="width:21%"></i></div></div>
+  </div>
+</div>
+<p class="moment"><b>Moment:</b> a dot field under a slow magenta glow; dots ripple from the cursor/finger and gather into a brighter cluster behind whatever is most urgent. The big serif number counts down on load.</p>
+</body>
+</html>

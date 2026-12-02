@@ -1,0 +1,182 @@
+[
+  {
+    "id": "reddit-game-of-the-day-2026",
+    "name": "Reddit Game of the Day hackathon",
+    "short": "Reddit Game of the Day",
+    "category": "Hackathon",
+    "org": "Reddit",
+    "location": "Online",
+    "deadline": "2026-12-08",
+    "summary": "Problem statement: build a bite-sized daily game for Reddit users on Devvit. Solo or team. Judged on UX, polish and how Reddit-y it feels. Tech: Devvit Web, any engine. Submit an app link + a demo post.",
+    "dates": [
+      {
+        "label": "Hackathon starts",
+        "date": "2026-11-11"
+      },
+      {
+        "label": "Winners announced",
+        "date": "2026-12-17"
+      }
+    ],
+    "tasks": [
+      {
+        "text": "Register on Devpost and read the rules (check country eligibility)",
+        "done": false
+      },
+      {
+        "text": "Build the game on Devvit Web",
+        "done": false
+      },
+      {
+        "text": "Submit app link + demo post",
+        "done": false
+      }
+    ],
+    "value": 75,
+    "fit": 75,
+    "why": "$35K prize pool from a big name, but very competitive and only a week left; game dev sits close to programming.",
+    "extra": {
+      "Cash prize": "$35K total",
+      "Rewards": "Best Daily Game $15,000 · Best Ported Game $6,000 · Mentions $1,000 x10 · Helper $500 x6 · Feedback $200 x5",
+      "Who": "Game devs, builders",
+      "Team size": "Solo or team",
+      "Source": "Instagram @shreya.techtalks",
+      "Deadline time": "6:00 PM PST on 8 Dec = 04:00 on 9 Dec, Chișinău time",
+      "Requirements": "Built on Devvit Web with Interactive Posts; must run on Reddit (app can stay private); demo post in a subreddit under 200 members",
+      "Judging": "Delightful UX, polish, Reddit-y / community-minded, fresh recurring content (equal weight)"
+    },
+    "links": [
+      {
+        "label": "Register on Devpost",
+        "url": "https://redditgameofday2026.devpost.com/"
+      },
+      {
+        "label": "Official rules",
+        "url": "https://redditgameofday2026.devpost.com/rules"
+      },
+      {
+        "label": "Dates",
+        "url": "https://redditgameofday2026.devpost.com/details/dates"
+      }
+    ]
+  },
+  {
+    "id": "deck-the-pixels-2026",
+    "name": "Deck the Pixels",
+    "category": "Hackathon",
+    "org": "Google × Adobe",
+    "location": "Online",
+    "deadline": "2026-12-07",
+    "summary": "Problem statement: design an ugly holiday sweater with Nano Banana in Adobe Photoshop, add yourself (photo or avatar) wearing it, and turn it into a holiday card. Solo only, no code. Judged on technical use of Nano Banana + Photoshop, creativity and polish. Submit 2 images (sweater + card), short answers on your process, and a screenshot of the Photoshop Layers panel.",
+    "dates": [
+      {
+        "label": "Hackathon starts",
+        "date": "2026-11-10"
+      }
+    ],
+    "tasks": [
+      {
+        "text": "Register on Devpost and read the rules (check country eligibility, Photoshop access)",
+        "done": false
+      },
+      {
+        "text": "Make the sweater + holiday card with Nano Banana in Photoshop",
+        "done": false
+      },
+      {
+        "text": "Submit 2 images + answers + Layers panel screenshot",
+        "done": false
+      }
+    ],
+    "value": 65,
+    "fit": 65,
+    "why": "$25K pool and quick to enter (no code, solo), but it's a design contest rather than core tech.",
+    "extra": {
+      "Cash prize": "$25K total",
+      "Rewards": "1st $8,000 · 2nd/3rd $5K, $3K · Best Nano Banana $2,500 · Ugliest sweater $2,000 x3 · Fan favourite $500",
+      "Who": "Designers, creators",
+      "Team size": "Solo only",
+      "Source": "Instagram @shreya.techtalks",
+      "Deadline note": "Your post says 7 Dec; one listing says 8 Dec. Check the Devpost dates tab for the exact time."
+    },
+    "links": [
+      {
+        "label": "Register on Devpost",
+        "url": "https://deckthepixels.devpost.com/"
+      },
+      {
+        "label": "Announcement (Devpost blog)",
+        "url": "https://info.devpost.com/blog/google-cloud-deck-the-pixels-challenge"
+      }
+    ]
+  },
+  {
+    "id": "undp-seoul-internship-2027",
+    "name": "UNDP Seoul Policy Centre 2027 Internship",
+    "short": "UNDP Seoul internship",
+    "category": "Internship",
+    "org": "UNDP Seoul Policy Centre",
+    "location": "Seoul, South Korea · 6 months, full-time",
+    "deadline": "2026-12-31",
+    "summary": "Six-month, full-time internship with a stipend in Seoul. Teams: Administration, Communications and Outreach, Governance and Gender, Green Transition, Applied Innovation and Technologies, Private Sector Partnerships. Practical experience in an international development environment: policy research, communications, innovation, governance and sustainable development.",
+    "links": [
+      {
+        "label": "Details and application",
+        "url": "https://wp.me/p23f03-pyo"
+      }
+    ],
+    "tasks": [
+      {
+        "text": "Read the details and pick a team (Applied Innovation and Technologies or Governance)",
+        "done": false
+      }
+    ],
+    "value": 90,
+    "fit": 85,
+    "why": "UN internship abroad with a stipend; policy + an innovation/tech team match both halves of your interests.",
+    "extra": {
+      "Deadline time": "4:59 p.m. (time zone not stated in the post)",
+      "Stipend": "Yes, as outlined in the details",
+      "Source": "Instagram @opportunitiesforyouth"
+    }
+  },
+  {
+    "id": "global-ugrad-2027-2028",
+    "name": "Global UGRAD Program 2027-2028",
+    "short": "Global UGRAD",
+    "category": "Mobility",
+    "org": "Global UGRAD (U.S. undergraduate exchange)",
+    "location": "U.S. institution of higher education",
+    "deadline": "2027-01-11",
+    "summary": "Eligible undergraduate students from participating countries/areas are encouraged to apply for the Global UGRAD Program, a unique opportunity to complete a one-semester academic exchange at a U.S. institution of higher education. The application for the 2027-2028 academic year is now open and will close on January 11, 2027 at 11:59 PM EST. See the Program Timeline page for candidate selection and notification.",
+    "links": [
+      {
+        "label": "Global UGRAD site (Apply)",
+        "url": "https://globalugrad.org"
+      }
+    ],
+    "tasks": [
+      {
+        "text": "Check Moldova is on the participating countries list and read the eligibility rules",
+        "done": false
+      },
+      {
+        "text": "Read the Program Timeline page (selection and notification dates)",
+        "done": false
+      },
+      {
+        "text": "Submit the application before 11 Jan, 23:59 EST",
+        "done": false
+      }
+    ],
+    "value": 92,
+    "fit": 82,
+    "why": "A full semester at a U.S. university is about as big as exchanges get (usually funded by the U.S. State Dept); open to any field and fits his leadership/U.S. program track.",
+    "extra": {
+      "Deadline time": "11:59 PM EST on 11 Jan = 06:59 on 12 Jan, Chișinău time",
+      "Length": "One semester",
+      "Academic year": "2027-2028",
+      "Source": "globalugrad.org (Apply page screenshot)"
+    }
+  }
+]

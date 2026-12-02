@@ -1,0 +1,84 @@
+[
+  {
+    "id": "demo-erasmus-spring",
+    "name": "Erasmus+ spring exchange",
+    "category": "Mobility",
+    "org": "Partner university (demo)",
+    "location": "Abroad, 1 semester",
+    "deadline": "2026-12-14",
+    "summary": "Demo entry. One-semester exchange with a monthly grant. Apply through the international office with a motivation letter, transcript and language certificate.",
+    "dates": [{ "label": "Results", "date": "2027-01-20" }, { "label": "Semester starts", "date": "2027-02-15" }],
+    "links": [{ "label": "Application form", "url": "https://example.org/apply" }, { "label": "Call for applications", "url": "https://example.org/call" }],
+    "tasks": [
+      { "text": "Ask for transcript", "done": true },
+      { "text": "Language certificate (B2)", "done": true },
+      { "text": "Pick 3 courses", "done": true },
+      { "text": "Motivation letter", "done": false },
+      { "text": "Signed learning agreement", "done": false }
+    ],
+    "value": 92, "fit": 80,
+    "why": "Funded semester abroad; fits the mobility goal and tech courses.",
+    "extra": { "Grant": "€600 / month", "Language": "English B2" }
+  },
+  {
+    "id": "demo-sec-hackathon",
+    "name": "Security hackathon",
+    "category": "Hackathon",
+    "org": "Demo CTF team",
+    "location": "Online",
+    "deadline": "2027-01-20",
+    "summary": "Demo entry. 48-hour team hackathon on network security. Teams of 3-4.",
+    "dates": [{ "label": "Kick-off", "date": "2027-01-10" }, { "label": "Event", "date": "2027-01-23" }],
+    "links": [{ "label": "Register team", "url": "https://example.org/hack" }],
+    "tasks": [{ "text": "Find 2 teammates", "done": false }],
+    "value": 70, "fit": 95,
+    "why": "Core interest (security, networks); prizes modest."
+  },
+  {
+    "id": "demo-ai-summer",
+    "name": "AI summer school",
+    "category": "Course",
+    "deadline": "2027-02-28",
+    "summary": "Demo entry. Two-week summer school on applied machine learning, travel partly covered.",
+    "dates": [{ "label": "School", "date": "2027-07-05" }],
+    "links": [{ "label": "Programme", "url": "https://example.org/ai" }],
+    "value": 75, "fit": 85
+  },
+  {
+    "id": "demo-policy-fellowship",
+    "name": "Young leaders policy fellowship for Eastern Partnership countries",
+    "category": "Fellowship",
+    "org": "Demo foundation",
+    "location": "Brussels",
+    "deadline": "2027-03-20",
+    "summary": "Demo entry with a long name. Six-month part-time fellowship on EU policy with a study visit.",
+    "value": 85, "fit": 75,
+    "extra": { "Format": "Hybrid", "Stipend": "Yes" }
+  },
+  {
+    "id": "demo-startup-weekend",
+    "name": "Startup weekend",
+    "category": "Event",
+    "location": "Chișinău",
+    "deadline": "2026-12-30",
+    "summary": "Demo entry. Build a startup in 54 hours; pitch to local investors.",
+    "value": 45, "fit": 70
+  },
+  {
+    "id": "demo-internship",
+    "name": "Network engineering internship",
+    "category": "Internship",
+    "deadline": "2027-04-30",
+    "summary": "Demo entry. Paid summer internship in a NOC team; CCNA a plus.",
+    "links": [{ "label": "Job post", "url": "https://example.org/job" }],
+    "value": 80, "fit": 90
+  },
+  {
+    "id": "demo-old-scholarship",
+    "name": "Merit scholarship (closed)",
+    "category": "Scholarship",
+    "deadline": "2026-11-15",
+    "summary": "Demo entry, deadline passed: shows in the archive.",
+    "value": 70, "fit": 60
+  }
+]
