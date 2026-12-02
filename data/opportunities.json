@@ -178,5 +178,41 @@
       "Academic year": "2027-2028",
       "Source": "globalugrad.org (Apply page screenshot)"
     }
+  },
+  {
+    "id": "yale-world-fellows-2027",
+    "name": "Yale World Fellows Program 2027 in USA | Fully Funded",
+    "short": "Yale World Fellows",
+    "category": "Fellowship",
+    "org": "Yale University | Maurice R. Greenberg World Fellows Program",
+    "location": "USA (Yale)",
+    "deadline": "2026-12-02",
+    "summary": "4-month fully funded fellowship at Yale, mid-August to mid-December 2027. Course auditing, coaching and skills development, research, mentoring and global networking.",
+    "tasks": [
+      {
+        "text": "Check eligibility (the program targets established leaders)",
+        "done": false
+      },
+      {
+        "text": "Submit the application before 2:00 PM ET today",
+        "done": false
+      }
+    ],
+    "value": 90,
+    "fit": 60,
+    "why": "Fully funded Yale leadership fellowship, but it is aimed at established mid-career leaders, so a student is unlikely to qualify; the deadline is today.",
+    "extra": {
+      "Duration": "4 Months",
+      "Dates": "Mid-August to Mid-December 2027",
+      "Benefits": "Taxable living stipend, furnished accommodation, medical insurance, round-trip travel from the home country, Yale course auditing, coaching and skills development, research opportunities, mentoring, and global networking.",
+      "Deadline time": "2:00 PM ET on 2 Dec = 21:00 on 2 Dec, Chișinău time",
+      "Credit": "Yale University | Maurice R. Greenberg World Fellows Program"
+    },
+    "links": [
+      {
+        "label": "Details (Scholarships Corner)",
+        "url": "https://scholarshipscorner.website/yale-world-fellows-program-usa/"
+      }
+    ]
   }
 ]
